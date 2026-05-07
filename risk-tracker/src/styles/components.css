@@ -1,0 +1,125 @@
+/* =============================================
+   RiskTrack — Component Styles
+   ============================================= */
+
+/* ---- Sidebar ---- */
+.sidebar-section { margin-bottom: 22px; }
+.sidebar-heading {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--color-text-muted);
+  padding: 0 8px; margin-bottom: 6px;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: var(--radius-md);
+  font-size: 13px; color: var(--color-text-secondary);
+  cursor: pointer; border: none; background: transparent;
+  width: 100%; text-align: left; transition: all 0.12s;
+}
+.sidebar-item:hover { background: var(--color-bg); color: var(--color-text-primary); }
+.sidebar-item.active {
+  background: var(--color-critical-bg);
+  color: var(--color-critical-text);
+  font-weight: 500;
+}
+.sidebar-item .si-icon { font-size: 15px; opacity: 0.8; }
+.sidebar-item .si-badge {
+  margin-left: auto; font-size: 11px; padding: 1px 7px;
+  border-radius: 10px; background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+.sidebar-item.active .si-badge {
+  background: var(--color-critical-border);
+  color: var(--color-critical-text);
+}
+
+/* ---- Risk Table ---- */
+.table-wrap {
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.risk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.risk-table th {
+  padding: 10px 14px;
+  font-size: 11px; font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--color-bg);
+  border-bottom: 0.5px solid var(--color-border);
+  text-align: left; white-space: nowrap;
+}
+.risk-table th.sortable { cursor: pointer; user-select: none; }
+.risk-table th.sortable:hover { color: var(--color-text-primary); }
+.risk-table th.sort-asc::after  { content: ' ▲'; font-size: 9px; }
+.risk-table th.sort-desc::after { content: ' ▼'; font-size: 9px; }
+.risk-table td {
+  padding: 11px 14px;
+  border-bottom: 0.5px solid var(--color-border);
+  vertical-align: middle;
+}
+.risk-table tr:last-child td { border-bottom: none; }
+.risk-table tr:hover td { background: #fafaf9; }
+
+.risk-title { font-weight: 500; }
+.risk-meta  { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+
+.risk-id { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); }
+
+/* ---- Severity Badge ---- */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  white-space: nowrap;
+}
+.badge.critical { background: var(--color-critical-bg); color: var(--color-critical-text); }
+.badge.high     { background: var(--color-high-bg);     color: var(--color-high-text); }
+.badge.medium   { background: var(--color-medium-bg);   color: var(--color-medium-text); }
+.badge.low      { background: var(--color-low-bg);      color: var(--color-low-text); }
+
+/* ---- Category Tag ---- */
+.cat-tag {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 11px; font-weight: 500;
+  background: var(--color-bg); color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-border-md);
+}
+
+/* ---- Status ---- */
+.status-cell { display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.status-dot.open      { background: var(--color-open); }
+.status-dot.progress  { background: var(--color-progress); }
+.status-dot.mitigated { background: var(--color-mitigated); }
+.status-dot.closed    { background: var(--color-closed); }
+
+/* ---- Score Badge ---- */
+.score-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 700;
+}
+
+/* ---- Owner Avatar ---- */
+.owner-cell { display: flex; align-items: center; gap: 7px; }
+.avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: white; flex-shrink: 0;
+}
+
+/* ---- Action Buttons ---- */
+.action-cell { display: flex; gap: 5px; }
+
+/* ---- Progress Bar ---- */
+.progress-bar { width: 60px; height: 6px; border-radius: 3px; background: var(--color-bg); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; }
+
+/* ---- Due Date ---- */
+.due-date { font-size: 12px; color: var(--color-text-muted); white-space: nowrap; }
+.due-date.overdue { color: var(--color-critical-text); font-weight: 500; }
+.due-date.soon { color: var(--color-high-text); }
